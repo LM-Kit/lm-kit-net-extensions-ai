@@ -11,6 +11,11 @@
 		<SignAssembly>True</SignAssembly>
 		<Nullable>enable</Nullable>
 		<AssemblyOriginatorKeyFile>LMKit.Integrations.ExtensionsAI.snk</AssemblyOriginatorKeyFile>
+
+		<PkcsVersion>11.0.1</PkcsVersion>
+		<PkcsVersion Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'">10.0.16</PkcsVersion>
+		<DependencyInjectionVersion>11.0.1</DependencyInjectionVersion>
+		<DependencyInjectionVersion Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'">10.0.16</DependencyInjectionVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -23,12 +28,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="LM-Kit.NET" Version="2026.8.6" />
+		<PackageReference Include="LM-Kit.NET" Version="2026.12.1" />
 		<!-- Pinned to a patched release: the transitive floor through LM-Kit.NET's S/MIME
 		     dependency carries known vulnerabilities. -->
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
-		<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.8.1" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.10" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="$(PkcsVersion)" />
+		<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(DependencyInjectionVersion)" />
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
